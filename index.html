@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILoveMusic — Tu música, a tu manera</title>
+<style>
+:root{--fondo:#0F0F12;--carta:#1C1C22;--rosa:#FF2A54;--magenta:#D90452}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:#fff;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav,section,footer{max-width:1080px;margin:auto;padding:24px}
+nav{display:flex;justify-content:space-between;font-weight:800}
+.luz{position:fixed;width:55vmax;height:55vmax;border-radius:50%;background:var(--magenta);filter:blur(130px);opacity:.28;z-index:-1;animation:flotar 14s ease-in-out infinite alternate}
+@keyframes flotar{to{transform:translate(45vw,30vh) scale(1.2);background:#4a1ab8}}
+.portada{display:flex;flex-wrap:wrap;align-items:center;gap:48px;min-height:80vh}
+.portada>div{flex:1 1 320px}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;font-weight:900;animation:subir .9s both}
+h1 span{background:linear-gradient(90deg,var(--rosa),#ff9a5c,var(--rosa));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 4s linear infinite}
+@keyframes brillo{to{background-position:200%}}
+@keyframes subir{from{opacity:0;transform:translateY(30px)}}
+p{color:#bdbdc9;margin:16px 0}
+.boton,button{display:inline-block;background:var(--rosa);color:#fff;border:0;border-radius:40px;padding:13px 30px;font:700 1rem inherit;cursor:pointer;transition:.25s}
+.boton:hover,button:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ff2a5466}
+.disco{width:min(320px,70vw);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,var(--rosa) 0 18%,transparent 19%),repeating-radial-gradient(circle,#15151a 0 3px,#26262e 4px 5px);box-shadow:0 30px 80px #000a;animation:girar 6s linear infinite;display:grid;place-items:center;font-size:3rem}
+@keyframes girar{to{transform:rotate(360deg)}}
+.ondas{display:flex;gap:5px;height:60px;align-items:flex-end;justify-content:center;margin-top:28px}
+.ondas i{width:8px;height:100%;background:linear-gradient(var(--rosa),var(--magenta));border-radius:4px;transform-origin:bottom;animation:onda 1s ease-in-out infinite alternate}
+@keyframes onda{from{transform:scaleY(.15)}}
+h2{font-size:2rem;margin-bottom:20px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.carta{background:var(--carta);border-radius:18px;padding:24px;border:1px solid #2a2a33;transition:.3s}
+.carta:hover{transform:translateY(-6px);border-color:var(--rosa)}
+.ver{opacity:0;transform:translateY(40px);transition:.8s}
+.ver.si{opacity:1;transform:none}
+input{width:100%;max-width:360px;display:block;margin:10px 0;padding:12px 18px;border-radius:30px;border:1px solid #33333d;background:var(--carta);color:#fff;font:inherit}
+ul{list-style:none}li{padding:9px 0;border-bottom:1px solid #2a2a33}li a:hover{color:var(--rosa)}
+footer{color:#777;text-align:center;padding-top:60px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ver{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="luz"></div>
+<nav><span>♥ ILoveMusic</span><a href="#cuenta">Mi cuenta</a></nav>
+
+<section class="portada">
+  <div>
+    <h1>Tu música,<br><span>a tu manera.</span></h1>
+    <p>Un reproductor para Windows con letras, playlists y tu propia cuenta.</p>
+    <!-- Cambia USUARIO por tu usuario de GitHub -->
+    <a class="boton" href="https://github.com/USUARIO/ILoveMusic/releases/latest">Descargar para Windows</a>
+  </div>
+  <div><div class="disco">♪</div><div class="ondas" id="ondas"></div></div>
+</section>
+
+<section class="ver">
+  <h2>Lo que trae</h2>
+  <div class="rejilla">
+    <div class="carta"><h3>Letras en vivo</h3><p>Avanzan con la canción cuando hay versión sincronizada.</p></div>
+    <div class="carta"><h3>Playlists y me gusta</h3><p>Se guardan en tu cuenta y te siguen.</p></div>
+    <div class="carta"><h3>Ecualizador</h3><p>Preajustes y volumen hasta 200 %.</p></div>
+    <div class="carta"><h3>En segundo plano</h3><p>Sigue sonando desde la bandeja, con teclas multimedia.</p></div>
+    <div class="carta"><h3>Mini reproductor</h3><p>Una ventanita siempre a la vista.</p></div>
+    <div class="carta"><h3>Discord</h3><p>Muestra lo que escuchas en tu perfil.</p></div>
+  </div>
+</section>
+
+<section class="ver" id="cuenta">
+  <h2>Tu biblioteca</h2>
+  <p id="aviso">Entra con tu cuenta de ILoveMusic.</p>
+  <form id="entrar">
+    <input id="correo" type="email" placeholder="Correo" required>
+    <input id="clave" type="password" placeholder="Contraseña" required>
+    <button>Ver mi música</button>
+  </form>
+  <div id="musica" class="rejilla"></div>
+</section>
+
+<footer>ILoveMusic · Proyecto personal</footer>
+
+<script>
+const NUBE = "https://vtaxhbcwrymnrxbgtwxw.supabase.co";
+const CLAVE = "sb_publishable_HRztv0gRwmwDLx4tkMdqiQ_KTXqfrYW";
+const $ = id => document.getElementById(id);
+
+for (let i = 0; i < 24; i++) {
+  const barra = document.createElement("i");
+  barra.style.animationDelay = -Math.random() + "s";
+  barra.style.animationDuration = .5 + Math.random() + "s";
+  $("ondas").append(barra);
+}
+const vigia = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("si")));
+document.querySelectorAll(".ver").forEach(s => vigia.observe(s));
+
+function lista(titulo, canciones) {
+  const caja = document.createElement("div"), h = document.createElement("h3"), ul = document.createElement("ul");
+  caja.className = "carta";
+  h.textContent = titulo;
+  for (const c of canciones) {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.textContent = c.title;
+    if (String(c.url).startsWith("https://")) a.href = c.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    li.append(a);
+    ul.append(li);
+  }
+  caja.append(h, ul);
+  $("musica").append(caja);
+}
+
+$("entrar").onsubmit = async e => {
+  e.preventDefault();
+  $("aviso").textContent = "Cargando…";
+  try {
+    const r = await fetch(NUBE + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: CLAVE, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: $("correo").value, password: $("clave").value })
+    });
+    const sesion = await r.json();
+    if (!r.ok) throw Error(sesion.msg || sesion.error_description || "No se pudo entrar");
+    const d = await fetch(NUBE + "/rest/v1/datos?select=me_gusta,playlists", {
+      headers: { apikey: CLAVE, Authorization: "Bearer " + sesion.access_token }
+    });
+    if (!d.ok) throw Error("No se pudo leer tu música");
+    const [datos] = await d.json();
+    $("entrar").hidden = true;
+    $("musica").replaceChildren();
+    $("aviso").textContent = datos ? "Tu música guardada:" : "Todavía no tienes música guardada.";
+    if (datos) {
+      lista("Me gusta", datos.me_gusta);
+      for (const [nombre, canciones] of Object.entries(datos.playlists)) lista(nombre, canciones);
+    }
+  } catch (err) {
+    $("aviso").textContent = err.message;
+  }
+};
+</script>
+</body>
+</html>
